@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>🌅Lago de Atitlan</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+    #map { height: 400px; margin-top: 20px; }
+    .imagenes { display: flex; gap: 10px; margin-top: 10px; }
+    .imagenes img { width: 600px; border-radius: 10px; } 
+  </style>
+</head>
+<body>
+  <h1> 🌅 Lago de Atitlan </h1>
+ <h2> <a href="Proyecto.html">⬅ Volver al menú</a> </h2>
+
+  <!-- Sección de imágenes del lugar turístico -->
+  <h2>Imágenes del lugar</h2>
+  <div class="imagenes">
+  <p> </p> <p> </p>
+    <img src="imagenatitlan1.jpg" width="600" height="400"  alt="Amatitlan 1">
+<p> </p> <p> </p> 
+    <img src="imagenatitlan2.jpg" width="600" height="400"alt="Amatitlan 2"> 
+  </div>
+  <!----   Hoteles -->
+  <h2>Hoteles</h2>
+  <ul>
+    <li>
+ <h3> <strong> Hotel Atitlán </strong><br>
+      📍 Dirección: Finca San Buenaventura, Panajachel <br>
+      📞 Tel: ++502 7962 0404 <br> </h3>
+      <p>
+ <div class="imagenes">
+      <img src="hotelatitlan1.1.jpg"width="500" height="380" alt="Hotel Atitlán"> 
+   <p> </P> 
+      <img src="hotelatitlan1.2.jpg"width="500" height="380" alt="Hotel Atitlán 2">
+ <p> </p> <p> </p> 
+</div>
+    </li>
+    <li>
+ <p>
+<p>
+    <h3>  <strong> Posada de Santiago </strong><br>
+      📍 Dirección: Santiago Atitlán, shore of Lake Atitlán <br>
+      📞 Tel: +502 7721 7366 <br> </h3>
+  <p>
+    <div class="imagenes"> 
+      <img src="hotelatitlan2.1.jpg"width="500" height="380" alt="Posada de Santiago 1">
+   <p> </p> <p> </p> 
+      <img src="hotelatitlan2.2.jpg"width="500" height="380" alt="Posada de Santiago 2">
+   <p> </p> <p> </p>  
+   </div>
+<p>
+<p>
+    </li>
+  </ul>
+
+  <!-- Restaurantes -->
+  <h2>Restaurantes</h2>
+  <ul>
+
+    <li>
+  <h3>    <strong> Circus Bar </strong><br>
+      📍 Dirección: Panajachel <br> </h3>
+    <p>
+      <div class="imagenes"> 
+      <img src="Restauranteatitlan1.1.jpg" width="500" height="380" alt="Circus Bar 1">
+    <p> </p> 
+      <img src="Restauranteatitlan1.2.jpg" width="500" height="380" alt="Circus Bar 2">
+ <p> </p> <p> </p> <p> </p> <p> </p>
+     </div>
+<p>
+<P>
+    </li>
+    <li>
+  <h3>    <strong>Restaurante Azul Rosa </strong><br>
+      📍 Dirección: Panajachel <br> </h3>
+   <p>
+      <div class="imagenes"> 
+      <img src="Restauranteatitlan2.1.jpg" width="500" height="380" alt="Restaurante Azul Rosa 1">
+    <p> </p> <p> </p>
+      <img src="Restauranteatitlan2.3.jpg" width="500" height="380" alt="Restaurante Azul Rosa 2">
+     <p> </p> <p> </p>
+     </div>
+    </li>
+  </ul>
+ <p>
+<p>
+  <!-- Mapa -->
+  <h2>Mapa</h2>
+  <div id="map"></div>
+
+  <!-- Cálculo de gasolina -->
+  <h2>Calcular gasolina</h2>
+  <form onsubmit="calcular(); return false;">
+    <label>Tu latitud: <input type="number" step="0.0001" id="latUser" value="14.6349"></label><br>
+    <label>Tu longitud: <input type="number" step="0.0001" id="lonUser" value="-90.5069"></label><br>
+    <label>Kilómetros por galón de tu auto: <input type="number" id="rendimiento" value="40"></label><br>
+    <button type="submit">Calcular</button>
+  </form>
+
+  <p id="resultado"></p>
+
+  <script>
+    // Crear mapa centrado en Panajachel (Atitlán)
+    var map = L.map('map').setView([14.7427, -91.1550], 14);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18
+    }).addTo(map);
+
+    // Marcadores (todos en tierra 🌍)
+    L.marker([14.7427, -91.1550]).addTo(map).bindPopup("🌊 Lago de Atitlán");
+    L.marker([14.7460, -91.1540]).addTo(map).bindPopup("🏨 Hotel Atitlán");
+    L.marker([14.7420, -91.1555]).addTo(map).bindPopup("🏨 Porta Hotel del Lago");
+    L.marker([14.7405, -91.1552]).addTo(map).bindPopup("🍴 Circus Bar");
+    L.marker([14.7412, -91.1545]).addTo(map).bindPopup("🍴 Deli Jasmin");
+
+    // Función de distancia (Haversine ajustada para carretera)
+    function calcularDistancia(lat1, lon1, lat2, lon2) {
+      const R = 6371; // radio Tierra en km
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) ** 2;
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      const distanciaRecta = R * c;
+      return distanciaRecta * 1.89; // Aprox. 35% más por curvas y desvíos
+    }
+
+    // Calcular gasolina y tiempo estimado
+    function calcular() {
+      let latUser = parseFloat(document.getElementById("latUser").value);
+      let lonUser = parseFloat(document.getElementById("lonUser").value);
+      let rendimiento = parseFloat(document.getElementById("rendimiento").value);
+
+      // marcador usuario
+      L.marker([latUser, lonUser]).addTo(map).bindPopup("📍 Tu ubicación");
+
+      // distancia hasta Lago de Atitlán
+      let distancia = calcularDistancia(latUser, lonUser, 14.7427, -91.1550);
+      let tiempo = distancia / 60; // promedio 60 km/h
+      let gasolina = distancia / rendimiento;
+
+      document.getElementById("resultado").innerHTML = 
+        `🚗 <strong>Distancia aproximada por carretera:</strong> ${distancia.toFixed(2)} km <br>
+         ⏱️ <strong>Tiempo estimado:</strong> ${tiempo.toFixed(2)} horas <br>
+         ⛽ <strong>Gasolina necesaria:</strong> ${gasolina.toFixed(2)} galones`;
+    }
+  </script>
+</body>
+</html>

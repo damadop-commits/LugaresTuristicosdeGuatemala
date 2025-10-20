@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>🕌 Chichicastenango</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+    #map { height: 400px; margin-top: 20px; }
+    .imagenes { display: flex; gap: 10px; margin-top: 10px; }
+    .imagenes img { width: 600px; border-radius: 10px; } 
+  </style>
+</head>
+<body>
+  <h1>🕌 Chichicastenango</h1>
+ <h2> <a href="Proyecto.html">⬅ Volver al menú</a> </h2>
+
+  <!-- Sección de imágenes del lugar turístico -->
+  <h2>Imágenes del lugar</h2>
+  <div class="imagenes">
+  <p> </p> <p> </p>
+    <img src="Imagenchichi1.jpg" width="600" height="400"  alt="Chichi 1">
+<p> </p> <p> </p> 
+    <img src="Imagenchichi2.jpg" width="600" height="400"alt="Chichi 2"> 
+  </div>
+  <!----   Hoteles -->
+  <h2>Hoteles</h2>
+  <ul>
+    <li>
+ <h3> <strong>Hotel Santo Tomás</strong><br>
+      📍 Dirección: 7a Avenida 5-32, Chichicastenango <br>
+      📞 Tel: +502 4998 2495 <br> </h3>
+      <p>
+ <div class="imagenes">
+      <img src="hotelchichi1.1.jpg"width="500" height="380" alt="Porta Hotel chichi 1"> 
+   <p> </P> 
+      <img src="hotelchichi1.2.jpg"width="500" height="380" alt="Porta Hotel chichi 2">
+ <p> </p> <p> </p> 
+</div>
+    </li>
+    <li>
+ <p>
+<p>
+    <h3>  <strong>Hotel Posada Chichicastenango </strong><br>
+      📍 Dirección:Calle 1-64 8a, Chichicastenango 14006 Guatemala <br>
+      📞 Tel: +502 2412 4710<br> </h3>
+ 
+  <p>
+    <div class="imagenes"> 
+      <img src="hotelchichi2.1.jpg"width="500" height="380" alt="Hotel Camino Real Antigua 1">
+   <p> </p> <p> </p> 
+      <img src="hotelchichi2.2.jpg"width="500" height="380" alt="Hotel Camino Real Antigua 2">
+   <p> </p> <p> </p>  
+   </div>
+<p>
+<p>
+    </li>
+  </ul>
+
+  <!-- Restaurantes -->
+  <h2>Restaurantes</h2>
+  <ul>
+    <li>
+  <h3>    <strong>Restaurante del Hotel Santo Tomás </strong><br>
+      📍 Dirección:  7a. avenida 5-32 Zona 1 <br>
+      📞 Tel: +502 7721 0000<br> </h3>
+    <p>
+      <div class="imagenes"> 
+      <img src="Restaurantechichi1.1.jpg" width="500" height="380" alt="Chichi 1">
+    <p> </p> 
+      <img src="Restaurantechichi1.2.jpg" width="500" height="380" alt="chichi 2">
+ <p> </p> <p> </p> <p> </p> <p> </p>
+     </div>
+<p>
+<P>
+    </li>
+    <li>
+  <h3>    <strong>Comedor Mercado Central 1 </strong><br>
+      📍 Dirección:  7a. avenida 5-32 Zona 1 <br>
+      📞 Tel: +502 5417 0416<br> </h3>
+   <p>
+      <div class="imagenes"> 
+      <img src="Restaurantechichi2.1.jpg" width="500" height="380" alt="chichi 1">
+    <p> </p> <p> </p>
+      <img src="Restaurantechichi2.2.jpg" width="500" height="380" alt="chichi 2">
+     <p> </p> <p> </p>
+     </div>
+    </li>
+  </ul>
+ <p>
+<p>
+  <!-- Mapa con lugar turístico, hoteles y restaurantes -->
+  <h2>Mapa</h2>
+<div id="map"></div>
+
+<!-- Cálculo de gasolina -->
+<h2>Calcular gasolina</h2>
+<form onsubmit="calcular(); return false;">
+  <label>Tu latitud: <input type="number" step="0.0001" id="latUser" value="14.6349"></label><br>
+  <label>Tu longitud: <input type="number" step="0.0001" id="lonUser" value="-90.5069"></label><br>
+  <label>Kilómetros por galón de tu auto: <input type="number" id="rendimiento" value="40"></label><br>
+  <button type="submit">Calcular</button>
+</form>
+
+<p id="resultado"></p>
+
+<script>
+  // Crear mapa centrado en Chichicastenango
+  var map = L.map('map').setView([14.9420, -91.1110], 14);
+
+  // Capa base del mapa
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18
+  }).addTo(map);
+
+  // Marcadores principales
+  L.marker([14.9420, -91.1110]).addTo(map).bindPopup("🕌 Chichicastenango - Mercado y centro cultural");
+  L.marker([14.9430, -91.1105]).addTo(map).bindPopup("🏨 Hotel Santo Tomás");
+  L.marker([14.9442, -91.1120]).addTo(map).bindPopup("🏨 Hotel Posada Chichicastenango");
+  L.marker([14.9415, -91.1098]).addTo(map).bindPopup("🍴 Restaurante del Hotel Santo Tomás");
+  L.marker([14.9405, -91.1125]).addTo(map).bindPopup("🍴 Comedor Mercado Central 1");
+
+  // Función para calcular distancia aproximada por carretera
+  function calcularDistancia(lat1, lon1, lat2, lon2) {
+    const R = 6371; // Radio de la Tierra en km
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) ** 2 +
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+              Math.sin(dLon / 2) ** 2;
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c * 2.11; // Factor 1.35 para aproximar distancia por carretera
+  }
+
+  // Función principal para calcular gasolina y tiempo estimado
+  function calcular() {
+    let latUser = parseFloat(document.getElementById("latUser").value);
+    let lonUser = parseFloat(document.getElementById("lonUser").value);
+    let rendimiento = parseFloat(document.getElementById("rendimiento").value);
+
+    // Agregar marcador del usuario
+    L.marker([latUser, lonUser]).addTo(map).bindPopup("📍 Tu ubicación").openPopup();
+
+    // Calcular distancia aproximada a Chichicastenango
+    let distancia = calcularDistancia(latUser, lonUser, 14.9420, -91.1110);
+    let tiempo = distancia / 60; // velocidad promedio 60 km/h
+    let gasolina = distancia / rendimiento;
+
+    document.getElementById("resultado").innerHTML = `
+      🚗 Distancia aproximada: <strong>${distancia.toFixed(2)} km</strong><br>
+      ⏱️ Tiempo estimado: <strong>${tiempo.toFixed(2)} horas</strong><br>
+      ⛽ Gasolina necesaria: <strong>${gasolina.toFixed(2)} galones</strong>
+    `;
+  }
+</script>
+</body>
+</html>

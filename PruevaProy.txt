@@ -1,0 +1,82 @@
+<!-- 🗺️ Mapa interactivo del Castillo de San Felipe de Lara -->
+<h2>Ubicación y cálculo de ruta</h2>
+<p>Selecciona tu ubicación en el mapa para calcular la distancia, tiempo estimado y gasolina necesaria.</p>
+
+<div id="map" style="height: 500px; width: 100%; border-radius: 15px; margin-bottom: 15px;"></div>
+
+<label>Rendimiento de tu vehículo (km por litro): 
+  <input type="number" id="rendimiento" value="12">
+</label><br>
+<label>Precio de gasolina (Q por litro): 
+  <input type="number" id="precio" value="40">
+</label><br>
+<p id="coordUser" style="margin-top: 10px;">Aún no seleccionaste tu ubicación.</p>
+<button onclick="calcular()" style="margin-top:10px; padding:8px 16px; background:#28a745; color:white; border:none; border-radius:6px; cursor:pointer;">
+  Calcular distancia y gasolina
+</button>
+
+<div id="resultados" style="margin-top:15px; background:white; padding:10px; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1);"></div>
+
+<!-- 🔗 Librerías necesarias (solo una vez por página) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.min.js"></script>
+
+<script>
+  // Coordenadas del Castillo de San Felipe de Lara
+  const destino = L.latLng(15.6463, -88.6049); 
+  let origen = null;
+
+  // Crear mapa centrado en el destino
+  const map = L.map('map').setView(destino, 14);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  // Marcador del destino
+  L.marker(destino).addTo(map)
+    .bindPopup("Castillo de San Felipe de Lara")
+    .openPopup();
+
+  // Al hacer clic en el mapa, marcar ubicación del usuario
+  map.on('click', function(e) {
+    origen = e.latlng;
+    document.getElementById('coordUser').textContent = 
+      Tu ubicación: ${origen.lat.toFixed(5)}, ${origen.lng.toFixed(5)};
+    if (window.userMarker) map.removeLayer(window.userMarker);
+    window.userMarker = L.marker(origen).addTo(map).bindPopup("Tu ubicación");
+  });
+
+  // Calcular distancia, tiempo y gasolina
+  function calcular() {
+    if (!origen) {
+      alert("Por favor, haz clic en el mapa para marcar tu ubicación.");
+      return;
+    }
+
+    const rendimiento = parseFloat(document.getElementById("rendimiento").value);
+    const precio = parseFloat(document.getElementById("precio").value);
+
+    const ruta = L.Routing.control({
+      waypoints: [origen, destino],
+      routeWhileDragging: false,
+      lineOptions: { styles: [{ color: 'blue', weight: 5 }] },
+      createMarker: () => null
+    }).addTo(map);
+
+    ruta.on('routesfound', function(e) {
+      const distanciaKm = e.routes[0].summary.totalDistance / 1000;
+      const duracionMin = e.routes[0].summary.totalTime / 60;
+      const litros = distanciaKm / rendimiento;
+      const costo = litros * precio;
+
+      document.getElementById("resultados").innerHTML = `
+        <b>Distancia:</b> ${distanciaKm.toFixed(2)} km<br>
+        <b>Duración aproximada:</b> ${duracionMin.toFixed(0)} minutos<br>
+        <b>Gasolina necesaria:</b> ${litros.toFixed(2)} litros<br>
+        <b>Costo estimado:</b> Q${costo.toFixed(2)}
+      `;
+    });
+  }
+</script>
+</html>

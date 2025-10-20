@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>🏝 Isla de Flores</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+    #map { height: 400px; margin-top: 20px; }
+    .imagenes { display: flex; gap: 10px; margin-top: 10px; }
+    .imagenes img { width: 600px; border-radius: 10px; } 
+  </style>
+</head>
+<body>
+  <h1>🏝 Isla de Flores</h1>
+ <h2> <a href="Proyecto.html">⬅ Volver al menú</a> </h2>
+
+  <!-- Sección de imágenes del lugar turístico -->
+  <h2>Imágenes del lugar</h2>
+  <div class="imagenes">
+  <p> </p> <p> </p>
+    <img src="Imagenflores1.jpg" width="600" height="400"  alt="Isla de Flores 1">
+<p> </p> <p> </p> 
+    <img src="Imagenflores2.jpg" width="600" height="400"alt=" Isla de Flores 2"> 
+  </div>
+  <!----   Hoteles -->
+  <h2>Hoteles</h2>
+  <ul>
+    <li>
+ <h3> <strong>Hotel Casona de la Isla</strong><br>
+      📍 Calle 30 de Junio, Flores <br>
+      📞 Tel: +502 7867-5200<br> </h3>
+      <p>
+ <div class="imagenes">
+      <img src="hotelflores1.1.jpg"width="500" height="380" alt="Flores 1"> 
+   <p> </P> 
+      <img src="hotelflores1.2.jpg"width="500" height="380" alt="Flores 2">
+ <p> </p> <p> </p> 
+</div>
+    </li>
+    <li>
+ <p>
+<p>
+    <h3>  <strong> Hotel Villa Maya </strong><br>
+      📍 Direccion: Laguna Petenchel, Flores, Peten, Guatemala.<br>
+      📞 Tel: +502 2223-5000 <br> </h3>
+ 
+  <p>
+    <div class="imagenes"> 
+      <img src="hotelflores2.1.jpg"width="500" height="380" alt="Flores 1">
+   <p> </p> <p> </p> 
+      <img src="hotelflores2.2.jpg"width="500" height="380" alt="Flores 2">
+   <p> </p> <p> </p>  
+   </div>
+<p>
+<p>
+    </li>
+  </ul>
+
+  <!-- Restaurantes -->
+  <h2>Restaurantes</h2>
+  <ul>
+    <li>
+  <h3>    <strong>Cafe Capitan Tortuga </strong><br>
+      📍 Dirección: Calle 30 de Junio, Isla de Flores, Peten <br>
+      📞 Tel: +502 7867-5089 <br> </h3>
+    <p>
+      <div class="imagenes"> 
+      <img src="Restauranteflores1.1.jpg" width="500" height="380" alt="Café Sky 1">
+    <p> </p> 
+      <img src="Restauranteflores1.2.jpg" width="500" height="380" alt="Café Sky 2">
+ <p> </p> <p> </p> <p> </p> <p> </p>
+     </div>
+<p>
+<P>
+    </li>
+    <li>
+  <h3>    <strong>CasaBlanca </strong><br>
+      📍 Dirección: Calle 15 de Septiembre, Isla de Flores, Peten <br> 
+      📞 Tel: +502 7842-4231 <br> </h3>
+   <p>
+      <div class="imagenes"> 
+      <img src="Restauranteflores2.1.jpg" width="500" height="380" alt="Fridas Antigua 1">
+    <p> </p> <p> </p>
+      <img src="Restauranteflores2.2.jpg" width="500" height="380" alt="Fridas Antigua 2">
+     <p> </p> <p> </p>
+     </div>
+    </li>
+  </ul>
+ <p>
+<p>
+  <!-- Mapa con lugar turístico, hoteles y restaurantes -->
+  <h2>Mapa</h2>
+  <div id="map"></div>
+
+  <!-- Cálculo de gasolina -->
+  <h2>Calcular gasolina</h2>
+  <form onsubmit="calcular(); return false;">
+    <label>Ingrese latitud: <input type="number" step="0.0001" id="latUser" value="14.6349"></label><br>
+    <label>Ingrese longitud: <input type="number" step="0.0001" id="lonUser" value="-90.5069"></label><br>
+    <label>Kilómetros por galón del auto: <input type="number" id="rendimiento" value="40"></label><br>
+    <button type="submit">Calcular</button>
+  </form>
+
+  <p id="resultado"></p>
+<script>
+  // Crear mapa centrado en el corazón de la Isla de Flores
+  var map = L.map('map').setView([16.9242, -89.8939], 16);
+
+  // Capa base de OpenStreetMap
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18
+  }).addTo(map);
+
+  // 🏝️ Marcadores — todos dentro de la isla
+  L.marker([16.9242, -89.8939]).addTo(map).bindPopup("🏝️ Isla de Flores, Petén (Punto principal)");
+  L.marker([16.9246, -89.8943]).addTo(map).bindPopup("🏨 Hotel Isla de Flores");
+  L.marker([16.9240, -89.8934]).addTo(map).bindPopup("🏨 Hotel Casona de la Isla");
+  L.marker([16.9237, -89.8938]).addTo(map).bindPopup("🍴 Restaurante San Telmo");
+  L.marker([16.9244, -89.8936]).addTo(map).bindPopup("🍴 Restaurante Cool Beans");
+
+  // Función para calcular distancia aproximada por carretera
+  function calcularDistancia(lat1, lon1, lat2, lon2) {
+    const R = 6371; // radio de la Tierra en km
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) ** 2 +
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+              Math.sin(dLon / 2) ** 2;
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c * 1.57; // multiplicador para aproximar carretera
+  }
+
+  // Función de cálculo (idéntica a tus otros proyectos)
+  function calcular() {
+    let latUser = parseFloat(document.getElementById("latUser").value);
+    let lonUser = parseFloat(document.getElementById("lonUser").value);
+    let rendimiento = parseFloat(document.getElementById("rendimiento").value);
+
+    // Marcar ubicación del usuario
+    L.marker([latUser, lonUser]).addTo(map).bindPopup("📍 Tu ubicación").openPopup();
+
+    // Calcular distancia hasta el centro de la Isla de Flores
+    let distancia = calcularDistancia(latUser, lonUser, 16.9242, -89.8939);
+    let tiempo = distancia / 60; // velocidad promedio 60 km/h
+    let gasolina = distancia / rendimiento;
+
+    // Mostrar resultados
+    document.getElementById("resultado").innerHTML =
+      `🚗 Distancia aproximada: ${distancia.toFixed(2)} km <br>
+       ⏱️ Tiempo estimado: ${tiempo.toFixed(2)} horas <br>
+       ⛽ Gasolina necesaria: ${gasolina.toFixed(2)} galones`;
+  }
+</script>
+</body>
+</html>

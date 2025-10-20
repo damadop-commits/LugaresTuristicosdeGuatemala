@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mapa de Guatemala</title>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+    #map { height: 90vh; }
+  </style>
+</head>
+<body>
+  <h2>Mapa de Lugares Turísticos de Guatemala</h2>
+  <div id="map"></div>
+
+  <script>
+    // Crear mapa centrado en Guatemala
+    var map = L.map('map').setView([15.5, -90.5], 7);
+
+    // Cargar mapa base
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18
+    }).addTo(map);
+
+    // Marcador: Antigua Guatemala
+    L.marker([14.56111, -90.73444])
+      .addTo(map)
+      .bindPopup("<b>Antigua Guatemala</b><br>Porta Hotel Antigua<br>Tel: +502 7931 0600");
+
+    // Marcador: Parque Nacional Tikal
+    L.marker([17.22205, -89.6237])
+      .addTo(map)
+      .bindPopup("<b>Parque Nacional Tikal</b><br>Jungle Lodge Tikal<br>Tel: +502 7861 0446");
+  </script>
+</body>
+</html>
